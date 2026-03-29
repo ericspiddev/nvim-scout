@@ -1,0 +1,87 @@
+-- Digits and Numbers
+Age: 25
+Price: $9.99
+Phone: 555-1234
+ZIP: 49503
+Year: 2024
+Pi is roughly 3.14159
+
+-- Words and Letters
+hello world
+foo_bar
+FooBar
+__private__
+camelCaseWord
+snake_case_word
+SCREAMING_SNAKE
+
+-- Whitespace and spacing
+word	tabbed
+spaced  out
+  leading spaces
+trailing spaces  
+
+-- Punctuation and Special Characters
+hello.world
+file.txt
+image.png
+config.lua
+main.c
+readme.md
+hello-world
+foo@bar.com
+user@example.org
+admin@test.net
+
+-- Repeated Characters
+aaa
+bbb
+aaabbb
+abababab
+aaabbbccc
+
+-- Mixed patterns
+Item1: apple
+Item2: banana
+Item3: cherry
+ID-001
+ID-002
+ID-999
+
+-- Sentences
+The cat sat on the mat.
+A fox ran past the box.
+She sells sea shells by the sea shore.
+How much wood would a woodchuck chuck?
+
+-- Brackets and braces
+(parentheses)
+[brackets]
+{braces}
+(nested (parens))
+
+-- Dates and times
+2024-01-15
+01/15/2024
+15.01.2024
+12:30:00
+9:05 AM
+23:59:59
+
+-- URLs and paths
+https://example.com
+http://foo.bar.org
+/usr/local/bin
+C:\Users\Name
+./relative/path
+../parent/path
+
+-- Code snippets
+local x = 10
+local name = "hello"
+if x > 5 then
+print("big")
+end
+for i = 1, 10 do
+-- comment here
+end
