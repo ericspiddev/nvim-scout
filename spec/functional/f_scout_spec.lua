@@ -180,6 +180,36 @@ describe('Functional: Scout ', function ()
         assert.equals(scout.searchbar_manager:get_searchbar_contents(), "local function m")
     end)
 
+
+    it('ends in normal mode after ripping visual text', function ()
+        scout.setup()
+        local test_buf = "c_buffer.c"
+        func_helpers:reset_open_buf(test_buf)
+        local test_line = 138
+        local test_col = 8
+        vim.api.nvim_win_set_cursor(0, {test_line, test_col})
+        utils:highlight_words_in_visual_mode(3)
+        utils:emulate_user_keypress(default_conf.keymaps.search_curr_word)
+        assert.equals(vim.api.nvim_get_current_buf(), scout.query_buffer)
+        assert.equals(scout.searchbar_manager:get_searchbar_contents(), "print_nodes(g_head);")
+
+        local mode = vim.api.nvim_get_mode().mode
+        assert.equals(mode, "n")
+
+
+        func_helpers:move_windows(win_direct.LEFT)
+        test_line = 149
+        test_col = 4
+        vim.api.nvim_win_set_cursor(0, {test_line, test_col})
+        utils:highlight_words_in_visual_mode(2)
+        utils:emulate_user_keypress(default_conf.keymaps.search_curr_word)
+        assert.equals(vim.api.nvim_get_current_buf(), scout.query_buffer)
+        assert.equals(scout.searchbar_manager:get_searchbar_contents(), "g_state = STATE_STOPPED")
+        mode = vim.api.nvim_get_mode().mode
+        assert.equals(mode, "n")
+
+    end)
+
     it('toggles focus between search and the current window when toggle search is pressed', function ()
         scout.setup()
         local test_buf = "js_buffer.js"
