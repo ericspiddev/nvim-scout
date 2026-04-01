@@ -116,10 +116,10 @@ function SCOUT.open_search(enter_insert, focus)
     end
 
     if enter_insert then
-        vim.cmd('startinsert') -- allow for typing right away
+        vim.cmd('startinsert')
     else
-        vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('<C-c>', true, false, true), 'n', true)
-        --vim.cmd('normal! <Esc>') -- hack to go back to normal mode
+        -- emulate ctrl-C to force visual mode to quit
+        vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('<C-c>', true, false, true), 'n', false)
     end
 
     SCOUT.set_search_keymaps(SCOUT.keymap_table.search_bar, SCOUT.query_buffer)
@@ -277,13 +277,20 @@ function SCOUT.search_cursor_word()
 end
 
 function SCOUT.search_selection(selection)
+    local opened = false
     if not SCOUT.searchbar_manager:is_searchbar_open() then
         SCOUT.open_search(false, false)
+        opened = true
     end
     SCOUT.searchbar_manager:set_searchbar_contents(selection)
     local searchbar = SCOUT.searchbar_manager:get_searchbar()
     if searchbar then
         vim.api.nvim_set_current_win(searchbar.id)
+    end
+
+    if not opened then
+        -- emulate ctrl-C to force visual mode to quit
+        vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('<C-c>', true, false, true), 'n', false)
     end
 end
 
