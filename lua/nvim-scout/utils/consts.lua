@@ -61,6 +61,7 @@
      modes = {
          case_sensitive = "Match Case",
          lua_pattern = "Lua Pattern",
+         match_word = "Match Word",
          escape_chars = {")", "("},
          banner_gap = 2,
          case_sensitive_color = "#F18A85",
@@ -83,6 +84,8 @@
         m_case_border_c = "mode_case_border_color",
         m_pat_title_c = "mode_pat_title_color",
         m_pat_border_c = "mode_pat_border_color",
+        m_word_title_c = "mode_word_title_color",
+        m_word_border_c = "mode_word_border_color",
         m_virt_text_c = "mode_virt_text_color",
         search_result = "scout_g_search_result",
         selected_result = "scout_g_selected_result",

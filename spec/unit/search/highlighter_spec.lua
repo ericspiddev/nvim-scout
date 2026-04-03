@@ -745,6 +745,27 @@ describe('highlighter', function ()
 
     end)
 
+    it('only highlights whole-word matches when match word mode is enabled', function ()
+        local hl = create_new_highlighter()
+        hl.hl_context = {
+            "var my_variable = old_variable;",
+            "if(my_var == old_variable) then",
+            "print(\"var is old var\")",
+        }
+
+        hl.mode_mgr.match_word = false
+        hl:highlight_file_by_pattern("var")
+        assert.equals(#hl.matches, 7)
+
+        hl.matches = {}
+        hl.mode_mgr.match_word = true
+        hl:highlight_file_by_pattern("var")
+        assert.equals(#hl.matches, 3)
+
+        local cmp_match = string_to_matches(hl.hl_context[1], "var", 1)[1]
+        assert(utils:compare_matches(hl.matches[1], cmp_match))
+    end)
+
     it('sets when there is an invalid pattern', function ()
         local hl = create_new_highlighter()
         hl.hl_context = {

@@ -163,6 +163,7 @@ describe('Config Parser', function ()
         local cs_or = "h"
         local pat_or = "i"
         local curr_word_search_or = "9"
+        local match_word_or = "j"
 
         local keymap_or = {
             toggle_search = tog_or,
@@ -175,6 +176,7 @@ describe('Config Parser', function ()
             search_curr_word = curr_word_search_or,
             case_sensitive_toggle = cs_or,
             pattern_toggle = pat_or,
+            word_toggle = match_word_or
         }
 
         theme_or = {

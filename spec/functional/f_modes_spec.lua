@@ -6,6 +6,7 @@ local func_helpers = require('spec.functional.f_spec_helpers')
 
 local LUA_PATTERN_MODE = consts.modes.lua_pattern
 local MATCH_CASE_MODE = consts.modes.case_sensitive
+local MATCH_WORD_MODE = consts.modes.match_word
 
 local async_mode_assert = function (...)
     local test_scout, specified_mode, expected_status = ...
@@ -237,6 +238,29 @@ describe('Functional: Modes', function ()
         utils:emulate_user_typing(".") -- should search for all lines
         utils:async_asserts(consts.test.async_delay, async_match_check, hl, expected_matches)
         utils:async_asserts(consts.test.async_delay, async_match_pos_check, hl.matches)
+    end)
+
+    it('properly applies the match word mode for both on and off', function ()
+        local test_buf = "c_buffer.c"
+        local hl = scout.highlighter
+        func_helpers:reset_open_buf(test_buf)
+
+        -- without match word: "node" appears as substring in words like "nodeNext", "nodePrev"
+        local expected_matches = 39
+        utils:emulate_user_typing("node")
+        utils:async_asserts(consts.test.async_delay, async_match_check, hl, expected_matches)
+
+        -- enable match word: only standalone "node" occurrences
+        utils:keycodes_user_keypress(def_keymaps.word_toggle)
+        expected_matches = 26
+        utils:async_asserts(consts.test.async_delay, async_match_check, hl, expected_matches)
+        utils:async_asserts(consts.test.async_delay, async_mode_assert, scout, MATCH_WORD_MODE, true)
+
+        -- disable match word: back to all occurrences
+        utils:keycodes_user_keypress(def_keymaps.word_toggle)
+        expected_matches = 39
+        utils:async_asserts(consts.test.async_delay, async_match_check, hl, expected_matches)
+        utils:async_asserts(consts.test.async_delay, async_mode_assert, scout, MATCH_WORD_MODE, false)
     end)
 
     it('adjusts search results when a mode toggles on and off', function ()

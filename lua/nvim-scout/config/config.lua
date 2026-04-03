@@ -19,6 +19,7 @@ keymap_defaults = {
     next_history = '<DOWN>',
     case_sensitive_toggle = '<leader>c',
     pattern_toggle = '<leader>r',
+    word_toggle = '<leader>w',
 }
 
 theme_defaults = {

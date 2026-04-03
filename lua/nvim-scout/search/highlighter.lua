@@ -102,8 +102,9 @@ function scout_highlighter:highlight_file_by_pattern(pattern)
             return
         end
         while pattern_start ~= nil do
-             -- highlight with start index and end index
-            self:highlight_pattern_in_line(line_number - 1, pattern_start - 1, pattern_end)
+            if self.mode_mgr:is_word_match(line, pattern_start, pattern_end) then
+                self:highlight_pattern_in_line(line_number - 1, pattern_start - 1, pattern_end)
+            end
             search_index = pattern_end + 1
             success, pattern_start, pattern_end = self:protected_search(line, pattern, search_index, exact_match)
 

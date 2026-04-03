@@ -122,6 +122,16 @@ function scout_mode_manager:apply_match_case(line, pattern)
     return line, pattern
 end
 
+function scout_mode_manager:is_word_match(line, match_start, match_end)
+    if not self:get_mode_status(Scout_Consts.modes.match_word) then
+        return true
+    end
+    local word_char = "[%w_]"
+    local before = line:sub(match_start - 1, match_start - 1)
+    local after = line:sub(match_end + 1, match_end + 1)
+    return before:match(word_char) == nil and after:match(word_char) == nil
+end
+
 function scout_mode_manager:apply_lua_pattern_mode()
     -- when set to false pattern matching is used when set to true only exact matches are shown...
     return not self:get_mode_status(Scout_Consts.modes.lua_pattern)

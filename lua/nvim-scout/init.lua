@@ -81,6 +81,13 @@ function SCOUT.register_search_modes()
         border_hl = Scout_Consts.colorscheme_groups.m_pat_title_c
     }
 
+    SCOUT.search_modes[Scout_Consts.modes.match_word] = {
+        name= "Match Word",
+        symbol = "W",
+        text_color = Scout_Consts.colorscheme_groups.m_word_title_c,
+        border_hl = Scout_Consts.colorscheme_groups.m_word_border_c
+    }
+
     for _, mode in pairs(SCOUT.search_modes) do
         SCOUT.mode_mgr:register_search_mode(mode)
     end
@@ -142,6 +149,7 @@ function SCOUT.register_keymaps(keymap_config)
             next_history = {mode = "n", key = keymap_config.next_history, handler = SCOUT.next_history_entry},
             case_sensitive_toggle = {mode = "n", key = keymap_config.case_sensitive_toggle, handler = SCOUT.toggle_case_mode},
             pattern_toggle = {mode = "n", key = keymap_config.pattern_toggle, handler = SCOUT.toggle_pattern_mode},
+            word_toggle = {mode = "n", key = keymap_config.word_toggle, handler = SCOUT.toggle_match_word},
             block_enter = {mode = "i", key = "<CR>", handler = function () end}
         },
     }
@@ -242,13 +250,20 @@ function SCOUT.move_selected_match(index)
     end
 end
 
+function SCOUT.toggle_match_word()
+    SCOUT.toggle_search_mode(Scout_Consts.modes.match_word)
+end
+
 function SCOUT.toggle_case_mode()
-    SCOUT.mode_mgr:toggle_mode(Scout_Consts.modes.case_sensitive)
-    SCOUT.run_search()
+    SCOUT.toggle_search_mode(Scout_Consts.modes.case_sensitive)
 end
 
 function SCOUT.toggle_pattern_mode()
-    SCOUT.mode_mgr:toggle_mode(Scout_Consts.modes.lua_pattern)
+    SCOUT.toggle_search_mode(Scout_Consts.modes.lua_pattern)
+end
+
+function SCOUT.toggle_search_mode(mode)
+    SCOUT.mode_mgr:toggle_mode(mode)
     SCOUT.run_search()
 end
 

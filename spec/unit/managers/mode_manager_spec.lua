@@ -23,6 +23,7 @@ end
 
 local REGEX_MODE = consts.modes.lua_pattern
 local MATCH_CASE_MODE = consts.modes.case_sensitive
+local MATCH_WORD_MODE = consts.modes.match_word
 describe('Mode manager', function ()
 
     it('can determine if a mode is valid or not', function ()
@@ -186,6 +187,38 @@ describe('Mode manager', function ()
         assert.equals(manager.next_banner_col, 0)
         manager:toggle_mode("Fake mode")
         assert.equals(manager.next_banner_col, 0)
+    end)
+
+    it('is_word_match returns true for all matches when match word mode is off', function ()
+        local manager = create_mode_manager()
+        assert.equals(manager:is_word_match("hello world", 1, 5), true)
+        assert.equals(manager:is_word_match("foo bar", 5, 7), true)
+        assert.equals(manager:is_word_match("helloworld", 1, 5), true)
+        assert.equals(manager:is_word_match("my_var here", 4, 6), true)
+    end)
+
+    it('is_word_match correctly identifies whole-word boundaries', function ()
+        local manager = create_mode_manager()
+        manager:set_mode(MATCH_WORD_MODE, true)
+
+        -- word surrounded by spaces
+        assert.equals(manager:is_word_match("say hello now", 5, 9), true)
+        -- word at start of string
+        assert.equals(manager:is_word_match("hello world", 1, 5), true)
+        -- word at end of string
+        assert.equals(manager:is_word_match("say hello", 5, 9), true)
+        -- exact full-string match
+        assert.equals(manager:is_word_match("hello", 1, 5), true)
+        -- word adjacent to punctuation counts as whole word
+        assert.equals(manager:is_word_match("say \"hello\" now", 6, 10), true)
+        -- preceded by word char: not a whole word
+        assert.equals(manager:is_word_match("helloworld", 1, 5), false)
+        -- followed by word char: not a whole word
+        assert.equals(manager:is_word_match("sayhello", 4, 8), false)
+        -- preceded by underscore: not a whole word
+        assert.equals(manager:is_word_match("my_var here", 4, 6), false)
+        -- followed by underscore: not a whole word
+        assert.equals(manager:is_word_match("var_name", 1, 3), false)
     end)
 
 end)

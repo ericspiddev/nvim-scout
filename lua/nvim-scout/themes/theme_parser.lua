@@ -55,6 +55,8 @@ function scout_theme_parser:apply_colorscheme(border, name)
             table.insert(border_colors, {piece, colorscheme_groups.m_case_border_c})
         elseif name == "Lua Pattern" then
             table.insert(border_colors, {piece, colorscheme_groups.m_pat_border_c})
+        elseif name == "Match Word" then
+            table.insert(border_colors, {piece, colorscheme_groups.m_word_border_c})
         end
     end
 
